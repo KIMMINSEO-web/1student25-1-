@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f3">
+    <title>바람상점 | 매일 곁에 두고 싶은 물건</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="바람상점 홈">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>바람상점</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#about">상점 이야기</a>
+        <a href="#products">상품</a>
+      </nav>
+      <a class="header-link" href="#products">둘러보기 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> SMALL THINGS, GOOD DAYS</p>
+          <h1>바람상점</h1>
+          <p class="hero-description">가벼운 바람처럼 일상에 스며드는<br>작고 다정한 물건들을 모았어요.</p>
+          <a class="primary-link" href="#products">상품 구경하기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="wind wind-one"></div>
+          <div class="wind wind-two"></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <span class="art-caption">a little breeze<br>for your day</span>
+        </div>
+        <span class="hero-index" aria-hidden="true">01 / 03</span>
+      </section>
+
+      <section class="products-section" id="products">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OUR PICKS</p>
+            <h2>오늘의 작은 발견</h2>
+          </div>
+          <p class="section-note">매일 쓰고 싶은 다정한 물건</p>
+        </div>
+        <p class="loading-message" id="products-status" role="status">상품을 불러오고 있어요...</p>
+        <div class="product-grid" id="product-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="./">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>바람상점</span>
+      </a>
+      <p>조금 더 가벼운 하루를 위해, 바람상점</p>
+      <span class="copyright">© 2026 BARAME STORE</span>
+    </footer>
+  </body>
+</html>
