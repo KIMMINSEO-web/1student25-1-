@@ -283,10 +283,13 @@ h2 {
   font-size: 11px;
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -350,6 +353,22 @@ h2 {
   color: var(--green);
   font-size: 12px;
   font-weight: 700;
+}
+
+.product-button {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.product-button:hover {
+  background: #42674f;
 }
 
 .loading-message {
@@ -496,7 +515,7 @@ h2 {
     text-align: right;
   }
 
-  .product-grid {
+  .products {
     grid-template-columns: 1fr;
     gap: 14px;
   }

@@ -1,9 +1,9 @@
-const productList = document.querySelector("#product-list");
-const productsStatus = document.querySelector("#products-status");
+const productList = document.querySelector("#products");
+const productsStatus = document.querySelector("#message");
 const priceFormatter = new Intl.NumberFormat("ko-KR");
 
 function createProductCard(product) {
-  const card = document.createElement("article");
+  const card = document.createElement("li");
   card.className = "product-card";
 
   const artwork = document.createElement("div");
@@ -29,7 +29,12 @@ function createProductCard(product) {
   price.className = "product-price";
   price.textContent = `${priceFormatter.format(product.price)}원`;
 
-  info.append(id, name, price);
+  const addButton = document.createElement("button");
+  addButton.type = "button";
+  addButton.className = "product-button";
+  addButton.textContent = `${product.name} 담기`;
+
+  info.append(id, name, price, addButton);
   card.append(artwork, info);
   return card;
 }
@@ -38,19 +43,30 @@ async function showProducts() {
   try {
     const response = await fetch("./products.json");
     if (!response.ok) {
-      throw new Error(`상품 목록을 불러오지 못했습니다. (${response.status})`);
+      productsStatus.textContent = `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
+      return;
     }
 
     const products = await response.json();
     if (!Array.isArray(products)) {
-      throw new Error("상품 목록 형식이 올바르지 않습니다.");
+      productsStatus.textContent = "상품 데이터 형식이 올바르지 않습니다.";
+      return;
     }
 
-    productList.replaceChildren(...products.map(createProductCard));
+    const validProducts = products.filter(
+      (product) => product && Number.isInteger(product.price) && product.price >= 0
+    );
+
+    if (validProducts.length === 0) {
+      productsStatus.textContent = "등록된 상품이 없습니다.";
+      return;
+    }
+
     productsStatus.textContent = "";
+    productList.replaceChildren(...validProducts.map(createProductCard));
   } catch (error) {
-    productsStatus.textContent = "상품을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
-    console.error("상품 목록을 표시하는 중 오류가 발생했습니다.", error);
+    productsStatus.textContent = "상품 데이터를 불러오지 못했습니다.";
+    console.error("상품 데이터를 표시하는 중 오류가 발생했습니다.", error);
   }
 }
 
