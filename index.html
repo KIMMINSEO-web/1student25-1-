@@ -28,6 +28,13 @@
           <h1>바람상점</h1>
           <p class="hero-description">가벼운 바람처럼 일상에 스며드는<br>작고 다정한 물건들을 모았어요.</p>
           <a class="primary-link" href="#products">상품 구경하기 <span aria-hidden="true">↓</span></a>
+          <div class="hero-search">
+            <label for="search">상품명 검색</label>
+            <div class="search-controls">
+              <input id="search" type="search" autocomplete="off" placeholder="상품명을 입력하세요">
+              <button id="reset" class="search-reset" type="button">검색 초기화</button>
+            </div>
+          </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="sun"></div>
@@ -48,11 +55,8 @@
           </div>
           <p class="section-note">매일 쓰고 싶은 다정한 물건</p>
         </div>
-        <label for="search">상품명 검색</label>
-        <input id="search" type="search" autocomplete="off">
-        <button id="reset" type="button">검색 초기화</button>
         <p class="loading-message" id="message" role="status"></p>
-        <ul id="products" class="products" aria-live="polite"></ul>
+        <ul id="product-list" class="products" aria-live="polite"></ul>
       </section>
     </main>
 

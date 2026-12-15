@@ -1,6 +1,6 @@
 import { filterProducts } from "./search.js";
 
-const productList = document.querySelector("#products");
+const productList = document.querySelector("#product-list");
 const productsStatus = document.querySelector("#message");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
