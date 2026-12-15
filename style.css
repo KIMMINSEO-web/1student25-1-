@@ -285,11 +285,17 @@ h2 {
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .product-card {
@@ -356,6 +362,7 @@ h2 {
 }
 
 .product-button {
+  min-height: 44px;
   margin-top: 14px;
   padding: 8px 12px;
   border: 0;
@@ -369,6 +376,11 @@ h2 {
 
 .product-button:hover {
   background: #42674f;
+}
+
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
 }
 
 .loading-message {
@@ -516,7 +528,6 @@ h2 {
   }
 
   .products {
-    grid-template-columns: 1fr;
     gap: 14px;
   }
 
