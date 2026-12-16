@@ -1,5 +1,6 @@
 import { filterProducts } from "./search.js";
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#product-list");
 const productsStatus = document.querySelector("#message");
@@ -65,6 +66,8 @@ async function showProducts() {
     const originalProducts = products.filter(
       (product) => product && Number.isInteger(product.price) && product.price >= 0
     );
+    const { cart, warning } = loadCart(localStorage, originalProducts);
+    state.cart = cart;
 
     function renderCart() {
       const summary = summarize(state.cart, originalProducts);
@@ -133,6 +136,7 @@ async function showProducts() {
         return;
       }
 
+      saveCart(localStorage, state.cart);
       productsStatus.textContent = "";
       renderCart();
     }
@@ -169,11 +173,11 @@ async function showProducts() {
     renderCart();
 
     if (originalProducts.length === 0) {
-      productsStatus.textContent = "등록된 상품이 없습니다.";
+      productsStatus.textContent = warning || "등록된 상품이 없습니다.";
       return;
     }
 
-    productsStatus.textContent = "";
+    productsStatus.textContent = warning || "";
     renderProducts(originalProducts);
   } catch (error) {
     productsStatus.textContent = "상품 데이터를 불러오지 못했습니다.";
