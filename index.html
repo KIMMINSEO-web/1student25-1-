@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f8f3">
+    <meta name="theme-color" content="#f6f1e5">
     <title>바람상점 | 매일 곁에 두고 싶은 물건</title>
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./app.js"></script>
@@ -15,10 +15,53 @@
         <span>바람상점</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#about">상점 이야기</a>
-        <a href="#products">상품</a>
+        <div class="header-search" role="search" aria-label="상품 검색">
+          <label class="visually-hidden" for="search">상품명 검색</label>
+          <div class="search-controls">
+            <input id="search" type="search" autocomplete="off" placeholder="상품명 검색">
+            <button id="reset" class="search-reset" type="button">검색 초기화</button>
+          </div>
+          <ul id="search-results" class="search-results" aria-live="polite" hidden></ul>
+        </div>
+        <a href="./">Home</a>
+        <details class="nav-dropdown" id="shop-menu">
+          <summary>Shop</summary>
+          <ul class="nav-submenu shop-submenu">
+            <li><a href="#products" data-product-id="P01">머그컵</a></li>
+            <li><a href="#products" data-product-id="P02">에코백</a></li>
+            <li><a href="#products" data-product-id="P03">노트</a></li>
+          </ul>
+        </details>
+        <details class="nav-dropdown">
+          <summary>About</summary>
+          <ul class="nav-submenu">
+            <li><span>브랜드 이야기</span></li>
+            <li><span>제품 디자인 철학</span></li>
+            <li><span>작은 공간을 위한 생활 소품</span></li>
+            <li><span>In Daily Life / Our Moments</span></li>
+          </ul>
+        </details>
+        <details class="nav-dropdown">
+          <summary>Event</summary>
+          <ul class="nav-submenu">
+            <li><span>신규 회원 이벤트</span></li>
+            <li><span>시즌별 할인 행사</span></li>
+            <li><span>추천 상품 기획전</span></li>
+          </ul>
+        </details>
+        <a href="#community">Community</a>
       </nav>
-      <a class="header-link" href="#products">둘러보기 <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a class="header-link account-link" href="#account">로그인/회원가입</a>
+        <details class="cart-dropdown">
+          <summary class="header-link cart-link">장바구니</summary>
+          <section class="cart-panel" aria-labelledby="cart-heading">
+            <h2 id="cart-heading">장바구니</h2>
+            <ul id="cart"></ul>
+            <p id="summary"></p>
+          </section>
+        </details>
+      </div>
     </header>
 
     <main>
@@ -28,13 +71,6 @@
           <h1>바람상점</h1>
           <p class="hero-description">가벼운 바람처럼 일상에 스며드는<br>작고 다정한 물건들을 모았어요.</p>
           <a class="primary-link" href="#products">상품 구경하기 <span aria-hidden="true">↓</span></a>
-          <div class="hero-search">
-            <label for="search">상품명 검색</label>
-            <div class="search-controls">
-              <input id="search" type="search" autocomplete="off" placeholder="상품명을 입력하세요">
-              <button id="reset" class="search-reset" type="button">검색 초기화</button>
-            </div>
-          </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="sun"></div>
@@ -48,31 +84,62 @@
       </section>
 
       <section class="products-section" id="products">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">OUR PICKS</p>
-            <h2>오늘의 작은 발견</h2>
-          </div>
-          <p class="section-note">매일 쓰고 싶은 다정한 물건</p>
-        </div>
         <p class="loading-message" id="message" role="status"></p>
-        <p id="count"></p>
-        <ul id="product-list" class="products" aria-live="polite"></ul>
-        <section aria-labelledby="cart-heading">
-          <h2 id="cart-heading">장바구니</h2>
-          <ul id="cart"></ul>
-          <p id="summary"></p>
-        </section>
+        <div id="catalog-view" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">OUR PICKS</p>
+              <h2>오늘의 작은 발견</h2>
+            </div>
+            <p class="section-note">매일 쓰고 싶은 다정한 물건</p>
+          </div>
+          <p id="count"></p>
+          <ul id="product-list" class="products" aria-live="polite"></ul>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="./">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span>바람상점</span>
-      </a>
-      <p>조금 더 가벼운 하루를 위해, 바람상점</p>
-      <span class="copyright">© 2026 BARAME STORE</span>
+      <div class="footer-main">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="./">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>바람상점</span>
+          </a>
+          <p>조금 더 가벼운 하루를 위해, 바람상점</p>
+        </div>
+        <section class="footer-info" aria-labelledby="business-info-heading">
+          <h2 id="business-info-heading">상호명 및 사업자 정보</h2>
+          <p>상호명: 바람상점</p>
+          <p>사업자등록번호: 정보 준비 중</p>
+          <p>대표자 및 사업장 주소: 정보 준비 중</p>
+          <p>통신판매업 신고번호: 정보 준비 중</p>
+        </section>
+        <section class="footer-info" aria-labelledby="customer-center-heading">
+          <h2 id="customer-center-heading">고객센터</h2>
+          <p>전화: 정보 준비 중</p>
+          <p>운영시간: 정보 준비 중</p>
+          <p>이메일: 정보 준비 중</p>
+        </section>
+        <section class="footer-info footer-policies" aria-labelledby="policies-heading">
+          <h2 id="policies-heading">고객 안내</h2>
+          <details id="terms">
+            <summary>이용약관</summary>
+            <p>이용약관 내용을 준비 중입니다.</p>
+          </details>
+          <details id="privacy">
+            <summary>개인정보처리방침</summary>
+            <p>개인정보처리방침 내용을 준비 중입니다.</p>
+          </details>
+          <details id="shipping-returns">
+            <summary>배송 및 교환·환불 안내</summary>
+            <p>배송 및 교환·환불 안내를 준비 중입니다.</p>
+          </details>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <span class="copyright">© 2026 BARAME STORE</span>
+      </div>
     </footer>
   </body>
 </html>
